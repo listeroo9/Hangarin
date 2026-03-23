@@ -1,0 +1,102 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    padding: 20px;
+    margin: 0;
+}
+
+/* NAVIGATION */
+nav {
+    background: #2c3e50;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* TITLE */
+h1 {
+    margin-bottom: 20px;
+}
+
+/* FILTER SECTION */
+.filters {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.filters form {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+select {
+    padding: 5px;
+}
+
+/* BUTTON */
+button {
+    padding: 6px 12px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+/* TASK CARD */
+.task {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* STATUS COLORS */
+.status {
+    font-weight: bold;
+    color: #2980b9;
+}
+
+.priority {
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+/* TABS */
+.tabs {
+    margin-bottom: 15px;
+}
+
+.tabs button {
+    margin-right: 10px;
+    background: #ddd;
+    color: black;
+}
+
+.tabs button:hover {
+    background: #bbb;
+}
+
+.tab-content {
+    margin-top: 10px;
+}

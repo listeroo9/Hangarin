@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+    <title>Hangarin</title>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a> |
+    <a href="/admin/">Admin</a>
+</nav>
+
+<h1>Hangarin Task Manager</h1>
+
+
+<!-- FILTERS -->
+<div class="filters">
+    <form method="get">
+
+        <label>Status:</label>
+        <select name="status">
+            <option value="">All</option>
+            <option value="Pending" {% if status_filter == "Pending" %}selected{% endif %}>Pending</option>
+            <option value="In Progress" {% if status_filter == "In Progress" %}selected{% endif %}>In Progress</option>
+            <option value="Done" {% if status_filter == "Done" %}selected{% endif %}>Done</option>
+        </select>
+
+        <label>Priority:</label>
+        <select name="priority">
+            <option value="">All</option>
+            <option value="Low" {% if priority_filter == "Low" %}selected{% endif %}>Low</option>
+            <option value="Medium" {% if priority_filter == "Medium" %}selected{% endif %}>Medium</option>
+            <option value="High" {% if priority_filter == "High" %}selected{% endif %}>High</option>
+        </select>
+
+        <button type="submit">Apply</button>
+    </form>
+</div>
+
+<!-- TAB CONTENT -->
+<div id="all" class="tab-content">
+    <h2>All Tasks</h2>
+
+    {% for task in tasks %}
+        <div>
+            <strong>{{ task.title }}</strong><br>
+            Status: {{ task.status }} |
+            Priority: {{ task.priority }} |
+            {{ task.deadline }}
+        </div>
+        <hr>
+    {% endfor %}
+</div>
+
+<div id="status" class="tab-content" style="display:none;">
+    <h2>Grouped by Status</h2>
+
+    {% regroup tasks by status as status_groups %}
+
+    {% for group in status_groups %}
+        <h3>{{ group.grouper }}</h3>
+
+        {% for task in group.list %}
+            <div>{{ task.title }}</div>
+        {% endfor %}
+    {% endfor %}
+</div>
+
+<div id="priority" class="tab-content" style="display:none;">
+    <h2>Grouped by Priority</h2>
+
+    {% regroup tasks by priority as priority_groups %}
+
+    {% for group in priority_groups %}
+        <h3>{{ group.grouper }}</h3>
+
+        {% for task in group.list %}
+            <div>{{ task.title }}</div>
+        {% endfor %}
+    {% endfor %}
+</div>
+
+<!-- SIMPLE TAB SCRIPT -->
+<script>
+function showTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.style.display = 'none';
+    });
+    document.getElementById(tabId).style.display = 'block';
+}
+</script>
+
+</body>
+</html>
